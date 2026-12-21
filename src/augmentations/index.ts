@@ -2,6 +2,6 @@
  * Augmentation barrel.
  */
 
-import './textmode';
+import './textmode.js';
 
-export type { TextmodifierFigletExtensions } from './textmode';
+export type { TextmodifierFigletExtensions } from './textmode.js';

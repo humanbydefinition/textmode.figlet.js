@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { FigLayoutEngine, FigSmushRules, TextmodeFigFont } from '../../../src/figfont';
-import { readFigFontFixture } from '../../fixtures/builders/figFontBuilder';
+import { FigLayoutEngine, FigSmushRules, TextmodeFigFont } from '../../../src/figfont/index.js';
+import { readFigFontFixture } from '../../fixtures/builders/figFontBuilder.js';
 
-import type { FigCharacter, FigFontHeader, FigHorizontalLayout, FigRenderLine } from '../../../src/figfont';
+import type { FigCharacter, FigFontHeader, FigHorizontalLayout, FigRenderLine } from '../../../src/figfont/index.js';
 
 function createHeader(overrides: Partial<FigFontHeader> = {}): FigFontHeader {
 	return {

@@ -1,8 +1,8 @@
 import type { TextmodePluginContext, Textmodifier } from 'textmode.js';
 
-import { TextmodeFigFont } from '../figfont';
-import { FigletError } from '../error/FigletError';
-import { assertFigletStateLive, trackFont, type FigletPluginState } from '../state/figletState';
+import { TextmodeFigFont } from '../figfont/index.js';
+import { FigletError } from '../error/FigletError.js';
+import { assertFigletStateLive, trackFont, type FigletPluginState } from '../state/figletState.js';
 
 import type {
 	FigTextAlign,
@@ -11,7 +11,7 @@ import type {
 	FigTextColorResolver,
 	FigTextColorValue,
 	FigTextOptions,
-} from '../figfont';
+} from '../figfont/index.js';
 
 function resolveColor(
 	value: FigTextColorResolver | undefined,

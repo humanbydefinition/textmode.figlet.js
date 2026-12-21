@@ -1,9 +1,9 @@
 import type { Textmodifier } from 'textmode.js';
 import type { TextmodePlugin, TextmodePluginContext } from 'textmode.js';
-import packageJson from '../../package.json';
+import packageJson from '../../package.json' with { type: 'json' };
 
-import { installTextmodifierFigletExtensions } from '../extensions';
-import { createFigletState, disposeFigletState } from '../state/figletState';
+import { installTextmodifierFigletExtensions } from '../extensions/index.js';
+import { createFigletState, disposeFigletState } from '../state/figletState.js';
 
 /**
  * Plugin entrypoint for the FIGlet add-on.
@@ -17,8 +17,6 @@ import { createFigletState, disposeFigletState } from '../state/figletState';
  *
  * @example
  * {@includeCode ../../examples/FigletPlugin/init/sketch.js}
- *
- * @see {@link https://code.textmode.art/api/textmode.figlet.js/variables/FigletPlugin | FigletPlugin API reference}
  */
 export const FigletPlugin: TextmodePlugin = {
 	name: packageJson.name,

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { FIGFONT_REQUIRED_CODEPOINTS } from '../../../src/figfont';
+import { FIGFONT_REQUIRED_CODEPOINTS } from '../../../src/figfont/index.js';
 
 export const FIGFONT_ENDMARK = '§';
 

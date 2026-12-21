@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { FigSmushRules } from '../../../src/figfont';
+import { FigSmushRules } from '../../../src/figfont/index.js';
 
 describe('FigSmushRules unit', () => {
 	it('supports universal smushing when no rule bits are enabled', () => {

@@ -1,7 +1,7 @@
-export { FigFontParser } from './FigFontParser';
-export { FigLayoutEngine } from './FigLayoutEngine';
-export { FigSmushRules } from './FigSmushRules';
-export { TextmodeFigFont } from './TextmodeFigFont';
+export { FigFontParser } from './FigFontParser.js';
+export { FigLayoutEngine } from './FigLayoutEngine.js';
+export { FigSmushRules } from './FigSmushRules.js';
+export { TextmodeFigFont } from './TextmodeFigFont.js';
 
 export type {
 	FigCharacter,
@@ -21,5 +21,5 @@ export type {
 	FigWrapMode,
 	ParsedFigFontData,
 	ResolvedFigInputCharacter,
-} from './types';
-export { FIGFONT_REQUIRED_CODEPOINTS } from './types';
+} from './types.js';
+export { FIGFONT_REQUIRED_CODEPOINTS } from './types.js';

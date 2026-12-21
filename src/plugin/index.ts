@@ -2,4 +2,4 @@
  * Plugin module exports.
  */
 
-export { FigletPlugin } from './FigletPlugin';
+export { FigletPlugin } from './FigletPlugin.js';

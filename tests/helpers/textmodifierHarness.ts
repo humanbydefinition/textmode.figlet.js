@@ -1,7 +1,7 @@
 import type { color, Textmodifier } from 'textmode.js';
 import { vi } from 'vitest';
 
-import { RenderState } from './RenderState';
+import { RenderState } from './RenderState.js';
 
 // This harness intentionally models only the narrow Textmodifier surface used by
 // the plugin's integration tests.
