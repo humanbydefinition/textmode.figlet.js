@@ -1,6 +1,6 @@
-import { FigletError } from '../error/FigletError';
-import type { FigTextAlign, FigTextBaseline } from '../figfont';
-import type { TextmodeFigFont } from '../figfont';
+import { FigletError } from '../error/FigletError.js';
+import type { FigTextAlign, FigTextBaseline } from '../figfont/index.js';
+import type { TextmodeFigFont } from '../figfont/index.js';
 
 /**
  * Per-textmodifier FIGlet plugin state.

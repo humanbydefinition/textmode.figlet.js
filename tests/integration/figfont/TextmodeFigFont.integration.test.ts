@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { TextmodeFigFont } from '../../../src/figfont';
-import type { FigCharacter } from '../../../src/figfont';
-import { buildSingleWidthFigFont, readFigFontFixture } from '../../fixtures/builders/figFontBuilder';
+import { TextmodeFigFont } from '../../../src/figfont/index.js';
+import type { FigCharacter } from '../../../src/figfont/index.js';
+import { buildSingleWidthFigFont, readFigFontFixture } from '../../fixtures/builders/figFontBuilder.js';
 
 const fontData = readFigFontFixture('minimal.flf');
 const verticalFitFontData = readFigFontFixture('vertical-fit.flf');

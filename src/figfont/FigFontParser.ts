@@ -1,7 +1,7 @@
-import { FigletError } from '../error/FigletError';
+import { FigletError } from '../error/FigletError.js';
 
-import type { FigCharacter, FigFontHeader, ParsedFigFontData } from './types';
-import { FIGFONT_REQUIRED_CODEPOINTS } from './types';
+import type { FigCharacter, FigFontHeader, ParsedFigFontData } from './types.js';
+import { FIGFONT_REQUIRED_CODEPOINTS } from './types.js';
 
 /**
  * Parser for FIGfont v2 `.flf` files.

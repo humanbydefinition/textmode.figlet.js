@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { FigFontParser, FIGFONT_REQUIRED_CODEPOINTS } from '../../../src/figfont';
-import { buildFigFont, readFigFontFixture } from '../../fixtures/builders/figFontBuilder';
+import { FigFontParser, FIGFONT_REQUIRED_CODEPOINTS } from '../../../src/figfont/index.js';
+import { buildFigFont, readFigFontFixture } from '../../fixtures/builders/figFontBuilder.js';
 
 describe('FigFontParser unit', () => {
 	let sampleFont: string;

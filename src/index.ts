@@ -41,16 +41,22 @@
  * @showCategories
  */
 
-import './augmentations';
+import './augmentations/index.js';
 
 import type { TextmodePlugin } from 'textmode.js';
 
-import { FIGFONT_REQUIRED_CODEPOINTS, FigFontParser, FigLayoutEngine, FigSmushRules, TextmodeFigFont } from './figfont';
-import { FigletPlugin } from './plugin';
+import {
+	FIGFONT_REQUIRED_CODEPOINTS,
+	FigFontParser,
+	FigLayoutEngine,
+	FigSmushRules,
+	TextmodeFigFont,
+} from './figfont/index.js';
+import { FigletPlugin } from './plugin/index.js';
 
-export { FigletPlugin } from './plugin';
-export type { TextmodifierFigletExtensions } from './augmentations';
-export * from './figfont';
+export { FigletPlugin } from './plugin/index.js';
+export type { TextmodifierFigletExtensions } from './augmentations/index.js';
+export * from './figfont/index.js';
 
 declare global {
 	interface Window {

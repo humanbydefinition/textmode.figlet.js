@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import packageJson from '../../../package.json';
+import packageJson from '../../../package.json' with { type: 'json' };
 
 import {
 	FIGFONT_REQUIRED_CODEPOINTS,
@@ -8,7 +8,7 @@ import {
 	FigSmushRules,
 	FigletPlugin,
 	TextmodeFigFont,
-} from '../../../src';
+} from '../../../src/index.js';
 
 describe('textmode.figlet.js public API unit', () => {
 	it('exports the plugin with the expected name', () => {
