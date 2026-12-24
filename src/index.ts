@@ -43,37 +43,10 @@
 
 import './augmentations/index.js';
 
-import type { TextmodePlugin } from 'textmode.js';
-
-import {
-	FIGFONT_REQUIRED_CODEPOINTS,
-	FigFontParser,
-	FigLayoutEngine,
-	FigSmushRules,
-	TextmodeFigFont,
-} from './figfont/index.js';
-import { FigletPlugin } from './plugin/index.js';
-
 export { FigletPlugin } from './plugin/index.js';
 export type { TextmodifierFigletExtensions } from './augmentations/index.js';
 export * from './figfont/index.js';
 
-declare global {
-	interface Window {
-		FigletPlugin?: TextmodePlugin;
-		TextmodeFigFont?: typeof TextmodeFigFont;
-		FigFontParser?: typeof FigFontParser;
-		FigLayoutEngine?: typeof FigLayoutEngine;
-		FigSmushRules?: typeof FigSmushRules;
-		FIGFONT_REQUIRED_CODEPOINTS?: typeof FIGFONT_REQUIRED_CODEPOINTS;
-	}
-}
-
-if (typeof window !== 'undefined') {
-	window.FigletPlugin = FigletPlugin;
-	window.TextmodeFigFont = TextmodeFigFont;
-	window.FigFontParser = FigFontParser;
-	window.FigLayoutEngine = FigLayoutEngine;
-	window.FigSmushRules = FigSmushRules;
-	window.FIGFONT_REQUIRED_CODEPOINTS = FIGFONT_REQUIRED_CODEPOINTS;
-}
+// No browser globals are installed at import time: importing this package must not
+// overwrite properties owned by the host page. Browser consumers use the UMD
+// bundle global namespace or named ESM imports instead.

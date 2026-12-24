@@ -37,12 +37,14 @@ describe('textmode.figlet.js public API unit', () => {
 		expect(() => cleanup()).not.toThrow();
 	});
 
-	it('registers the runtime package exports on window for UMD consumers', () => {
-		expect(window.FigletPlugin).toBe(FigletPlugin);
-		expect(window.TextmodeFigFont).toBe(TextmodeFigFont);
-		expect(window.FigFontParser).toBe(FigFontParser);
-		expect(window.FigLayoutEngine).toBe(FigLayoutEngine);
-		expect(window.FigSmushRules).toBe(FigSmushRules);
-		expect(window.FIGFONT_REQUIRED_CODEPOINTS).toBe(FIGFONT_REQUIRED_CODEPOINTS);
+	it('does not install browser globals at import time', () => {
+		// ESM consumers use named imports; UMD consumers use the bundle
+		// namespace global. Importing must not overwrite host-page properties.
+		expect((window as unknown as Record<string, unknown>).FigletPlugin).toBeUndefined();
+		expect((window as unknown as Record<string, unknown>).TextmodeFigFont).toBeUndefined();
+		expect((window as unknown as Record<string, unknown>).FigFontParser).toBeUndefined();
+		expect((window as unknown as Record<string, unknown>).FigLayoutEngine).toBeUndefined();
+		expect((window as unknown as Record<string, unknown>).FigSmushRules).toBeUndefined();
+		expect((window as unknown as Record<string, unknown>).FIGFONT_REQUIRED_CODEPOINTS).toBeUndefined();
 	});
 });
