@@ -1,7 +1,7 @@
-import { FigletError } from '../error/FigletError.js';
+import { FigletError } from '../error/FigletError';
 
-import { FigFontParser } from './FigFontParser.js';
-import { FigLayoutEngine } from './FigLayoutEngine.js';
+import { FigFontParser } from './FigFontParser';
+import { FigLayoutEngine } from './FigLayoutEngine';
 
 import type {
 	FigCharacter,
@@ -13,7 +13,7 @@ import type {
 	FigTextResult,
 	FigVerticalLayout,
 	ResolvedFigInputCharacter,
-} from './types.js';
+} from './types';
 
 interface FigInputCharacter {
 	character: string;

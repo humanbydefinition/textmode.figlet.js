@@ -8,7 +8,7 @@ import {
 	FigSmushRules,
 	FigletPlugin,
 	TextmodeFigFont,
-} from '../../../src/index.js';
+} from '../../../src/index';
 
 describe('textmode.figlet.js public API unit', () => {
 	it('exports the plugin with the expected name', () => {

@@ -2,4 +2,4 @@
  * Textmodifier extension exports.
  */
 
-export { installTextmodifierFigletExtensions } from './textmodifier.js';
+export { installTextmodifierFigletExtensions } from './textmodifier';

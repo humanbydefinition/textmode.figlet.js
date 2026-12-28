@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { TextmodePluginContext } from 'textmode.js';
 
-import { RenderState } from '../../helpers/RenderState.js';
-import { createTextmodifierHarness, type TextmodifierHarness } from '../../helpers/textmodifierHarness.js';
-import { readFigFontFixture } from '../../fixtures/builders/figFontBuilder.js';
+import { RenderState } from '../../helpers/RenderState';
+import { createTextmodifierHarness, type TextmodifierHarness } from '../../helpers/textmodifierHarness';
+import { readFigFontFixture } from '../../fixtures/builders/figFontBuilder';
 
-import { FigletPlugin, TextmodeFigFont } from '../../../src/index.js';
+import { FigletPlugin, TextmodeFigFont } from '../../../src/index';
 
 const fontData = readFigFontFixture('layout-edge-cases.flf');
 

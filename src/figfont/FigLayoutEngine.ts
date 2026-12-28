@@ -1,4 +1,4 @@
-import { FigSmushRules } from './FigSmushRules.js';
+import { FigSmushRules } from './FigSmushRules';
 
 import type {
 	FigCharacter,
@@ -8,7 +8,7 @@ import type {
 	FigTextCellContext,
 	FigVerticalLayout,
 	ResolvedFigInputCharacter,
-} from './types.js';
+} from './types';
 
 /**
  * Horizontal FIGlet layout engine for composing FIGcharacters into a character grid.
