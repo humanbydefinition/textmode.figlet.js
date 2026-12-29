@@ -161,7 +161,7 @@ export class FigLayoutEngine {
 	}
 
 	private _calculateSmushAmountForRows(
-		leftRows: Array<Array<FigTextCellContext | undefined>>,
+		leftRows: (FigTextCellContext | undefined)[][],
 		leftWidth: number,
 		right: FigCharacter,
 		mode: FigHorizontalLayout
@@ -211,7 +211,7 @@ export class FigLayoutEngine {
 	private _createRowsFromCharacter(
 		item: ResolvedFigInputCharacter,
 		lineIndex: number = 0
-	): Array<Array<FigTextCellContext | undefined>> {
+	): (FigTextCellContext | undefined)[][] {
 		const { figChar } = item;
 		return Array.from({ length: this._header.height }, (_, rowIndex) => {
 			const line = figChar.lines[rowIndex] ?? '';
@@ -255,7 +255,7 @@ export class FigLayoutEngine {
 	}
 
 	private _materializeLine(
-		rows: Array<Array<FigTextCellContext | undefined>>,
+		rows: (FigTextCellContext | undefined)[][],
 		width: number,
 		lineIndex: number
 	): FigRenderLine {
@@ -288,7 +288,7 @@ export class FigLayoutEngine {
 	}
 
 	private _calculateVerticalSmushAmount(
-		topRows: Array<Array<FigTextCellContext | undefined>>,
+		topRows: (FigTextCellContext | undefined)[][],
 		topHeight: number,
 		width: number,
 		bottomLine: FigRenderLine,
@@ -340,7 +340,7 @@ export class FigLayoutEngine {
 		return FigSmushRules._smushVertical(top, bottom, this._verticalRuleMask) !== null;
 	}
 
-	private _createRowsFromLine(line: FigRenderLine): Array<Array<FigTextCellContext | undefined>> {
+	private _createRowsFromLine(line: FigRenderLine): (FigTextCellContext | undefined)[][] {
 		const rows = Array.from({ length: line.rows }, () =>
 			Array.from({ length: line.cols }, () => undefined as FigTextCellContext | undefined)
 		);
@@ -363,7 +363,7 @@ export class FigLayoutEngine {
 	}
 
 	private _materializePlan(
-		rows: Array<Array<FigTextCellContext | undefined>>,
+		rows: (FigTextCellContext | undefined)[][],
 		width: number,
 		height: number,
 		lines: FigRenderLine[]

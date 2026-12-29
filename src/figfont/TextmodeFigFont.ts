@@ -193,8 +193,8 @@ export class TextmodeFigFont {
 		return segment.toLowerCase().endsWith('.flf') ? segment.slice(0, -4) || 'figfont' : segment;
 	}
 
-	private _splitInputLines(text: string): Array<Array<{ character: string; inputIndex: number }>> {
-		const lines: Array<Array<{ character: string; inputIndex: number }>> = [[]];
+	private _splitInputLines(text: string): { character: string; inputIndex: number }[][] {
+		const lines: { character: string; inputIndex: number }[][] = [[]];
 
 		for (const [inputIndex, character] of Array.from(text).entries()) {
 			if (character === '\n') {
@@ -329,8 +329,8 @@ export class TextmodeFigFont {
 
 	private _tokenizeByWhitespace(
 		line: FigInputCharacter[]
-	): Array<{ isWhitespace: boolean; characters: FigInputCharacter[] }> {
-		const tokens: Array<{ isWhitespace: boolean; characters: FigInputCharacter[] }> = [];
+	): { isWhitespace: boolean; characters: FigInputCharacter[] }[] {
+		const tokens: { isWhitespace: boolean; characters: FigInputCharacter[] }[] = [];
 
 		for (const character of line) {
 			const isWhitespace = /\s/u.test(character.character);
