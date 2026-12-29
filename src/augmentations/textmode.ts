@@ -1,8 +1,7 @@
 /**
  * TypeScript augmentation for `textmode.figlet.js`.
  */
-import type { TextmodeFigFont } from '../figfont/index';
-import type { FigTextAlign, FigTextBaseline, FigTextOptions } from '../figfont/index';
+import type { FigTextAlign, FigTextBaseline, FigTextOptions, TextmodeFigFont } from '../figfont';
 import type {} from 'textmode.js/addon';
 
 /**

@@ -41,11 +41,11 @@
  * @showCategories
  */
 
-import './augmentations/index';
+import './augmentations';
 
-export { FigletPlugin } from './plugin/index';
-export type { TextmodifierFigletExtensions } from './augmentations/index';
-export * from './figfont/index';
+export { FigletPlugin } from './plugin';
+export type { TextmodifierFigletExtensions } from './augmentations';
+export * from './figfont';
 
 // No browser globals are installed at import time: importing this package must not
 // overwrite properties owned by the host page. Browser consumers use the UMD

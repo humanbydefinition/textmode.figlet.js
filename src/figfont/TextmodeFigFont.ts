@@ -185,124 +185,6 @@ export class TextmodeFigFont {
 		return { cols: plan.cols, rows: plan.rows };
 	}
 
-	/**
-	 * The display name associated with this FIGfont.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/name/sketch.js}
-	 */
-	get name(): string {
-		return this._name;
-	}
-
-	/**
-	 * The parsed FIGfont header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/header/sketch.js}
-	 */
-	get header(): FigFontHeader {
-		return {
-			...this._header,
-		};
-	}
-
-	/**
-	 * Parsed FIGcharacters keyed by Unicode code point.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/characters/sketch.js}
-	 */
-	get characters(): Map<number, FigCharacter> {
-		return new Map(
-			Array.from(this._characters, ([codePoint, character]) => [codePoint, cloneCharacter(character)!])
-		);
-	}
-
-	/**
-	 * Hardblank character declared by the font.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/hardblank/sketch.js}
-	 */
-	get hardblank(): string {
-		return this._header.hardblank;
-	}
-
-	/**
-	 * Number of rows in each FIGcharacter.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/height/sketch.js}
-	 */
-	get height(): number {
-		return this._header.height;
-	}
-
-	/**
-	 * Baseline row declared by the font.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/baseline/sketch.js}
-	 */
-	get baseline(): number {
-		return this._header.baseline;
-	}
-
-	/**
-	 * Default horizontal layout implied by the header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/defaultLayout/sketch.js}
-	 */
-	get defaultLayout(): FigHorizontalLayout {
-		if ((this._header.fullLayout & 128) !== 0) {
-			return 'smushed';
-		}
-
-		if ((this._header.fullLayout & 64) !== 0) {
-			return 'fitted';
-		}
-
-		if (this._header.oldLayout === -1) {
-			return 'full';
-		}
-
-		if (this._header.oldLayout === 0) {
-			return 'fitted';
-		}
-
-		return this._header.oldLayout > 0 ? 'smushed' : 'full';
-	}
-
-	/**
-	 * Default print direction implied by the FIGfont header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/defaultPrintDirection/sketch.js}
-	 */
-	get defaultPrintDirection(): 'ltr' | 'rtl' {
-		return this._header.printDirection === 1 ? 'rtl' : 'ltr';
-	}
-
-	/**
-	 * Default vertical layout implied by the FIGfont header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/defaultVerticalLayout/sketch.js}
-	 */
-	get defaultVerticalLayout(): FigVerticalLayout {
-		if ((this._header.fullLayout & 16384) !== 0) {
-			return 'smushed';
-		}
-
-		if ((this._header.fullLayout & 8192) !== 0) {
-			return 'fitted';
-		}
-
-		return 'full';
-	}
-
 	private static _resolveName(source: string | URL): string {
 		const rawSource = source instanceof URL ? source.pathname : source;
 		const normalizedSource = rawSource.split(/[?#]/, 1)[0] ?? rawSource;
@@ -474,6 +356,124 @@ export class TextmodeFigFont {
 		}
 
 		return this.defaultPrintDirection;
+	}
+
+	/**
+	 * The display name associated with this FIGfont.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/name/sketch.js}
+	 */
+	public get name(): string {
+		return this._name;
+	}
+
+	/**
+	 * The parsed FIGfont header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/header/sketch.js}
+	 */
+	public get header(): FigFontHeader {
+		return {
+			...this._header,
+		};
+	}
+
+	/**
+	 * Parsed FIGcharacters keyed by Unicode code point.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/characters/sketch.js}
+	 */
+	public get characters(): Map<number, FigCharacter> {
+		return new Map(
+			Array.from(this._characters, ([codePoint, character]) => [codePoint, cloneCharacter(character)!])
+		);
+	}
+
+	/**
+	 * Hardblank character declared by the font.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/hardblank/sketch.js}
+	 */
+	public get hardblank(): string {
+		return this._header.hardblank;
+	}
+
+	/**
+	 * Number of rows in each FIGcharacter.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/height/sketch.js}
+	 */
+	public get height(): number {
+		return this._header.height;
+	}
+
+	/**
+	 * Baseline row declared by the font.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/baseline/sketch.js}
+	 */
+	public get baseline(): number {
+		return this._header.baseline;
+	}
+
+	/**
+	 * Default horizontal layout implied by the header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/defaultLayout/sketch.js}
+	 */
+	public get defaultLayout(): FigHorizontalLayout {
+		if ((this._header.fullLayout & 128) !== 0) {
+			return 'smushed';
+		}
+
+		if ((this._header.fullLayout & 64) !== 0) {
+			return 'fitted';
+		}
+
+		if (this._header.oldLayout === -1) {
+			return 'full';
+		}
+
+		if (this._header.oldLayout === 0) {
+			return 'fitted';
+		}
+
+		return this._header.oldLayout > 0 ? 'smushed' : 'full';
+	}
+
+	/**
+	 * Default print direction implied by the FIGfont header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/defaultPrintDirection/sketch.js}
+	 */
+	public get defaultPrintDirection(): 'ltr' | 'rtl' {
+		return this._header.printDirection === 1 ? 'rtl' : 'ltr';
+	}
+
+	/**
+	 * Default vertical layout implied by the FIGfont header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/defaultVerticalLayout/sketch.js}
+	 */
+	public get defaultVerticalLayout(): FigVerticalLayout {
+		if ((this._header.fullLayout & 16384) !== 0) {
+			return 'smushed';
+		}
+
+		if ((this._header.fullLayout & 8192) !== 0) {
+			return 'fitted';
+		}
+
+		return 'full';
 	}
 }
 

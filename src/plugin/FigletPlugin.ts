@@ -1,8 +1,7 @@
-import type { Textmodifier } from 'textmode.js';
-import type { TextmodePlugin, TextmodePluginContext } from 'textmode.js';
+import type { TextmodePlugin, TextmodePluginContext, Textmodifier } from 'textmode.js';
 import packageJson from '../../package.json' with { type: 'json' };
 
-import { installTextmodifierFigletExtensions } from '../extensions/index';
+import { installTextmodifierFigletExtensions } from '../extensions';
 import { createFigletState, disposeFigletState } from '../state/figletState';
 
 /**

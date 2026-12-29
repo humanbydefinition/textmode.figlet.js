@@ -125,7 +125,7 @@ export class FigLayoutEngine {
 			const nextWidth = Math.max(width, line.cols);
 			const nextHeight = Math.max(height, startRow + line.rows);
 			const mergedRows = Array.from({ length: nextHeight }, (_, rowIndex) =>
-				Array.from({ length: nextWidth }, (_, columnIndex) => rows[rowIndex]?.[columnIndex])
+				Array.from({ length: nextWidth }, (_col, columnIndex) => rows[rowIndex]?.[columnIndex])
 			);
 
 			for (const cell of line.cells) {
@@ -215,7 +215,7 @@ export class FigLayoutEngine {
 		const { figChar } = item;
 		return Array.from({ length: this._header.height }, (_, rowIndex) => {
 			const line = figChar.lines[rowIndex] ?? '';
-			return Array.from({ length: figChar.width }, (_, column) => {
+			return Array.from({ length: figChar.width }, (_col, column) => {
 				const char = line[column] ?? ' ';
 				return char === ' ' ? undefined : this._createCell(column, rowIndex, column, lineIndex, item, char);
 			});
