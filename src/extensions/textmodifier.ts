@@ -92,7 +92,7 @@ function getVerticalOffset(rows: number, baseline: number, mode: FigTextBaseline
  * extension properties are defined as instance own-properties and are removed by the
  * host when the plugin is uninstalled.
  *
- * @param api The textmode.js plugin context.
+ * @param api - The textmode.js plugin context.
  */
 export function installTextmodifierFigletExtensions(api: TextmodePluginContext, state: FigletPluginState): void {
 	api.defineExtension('textmodifier', 'loadFigFont', {

@@ -11,7 +11,7 @@ export class FigFontParser {
 	/**
 	 * Parse a complete `.flf` file string into structured header and character data.
 	 *
-	 * @param data Raw FIGfont file contents.
+	 * @param data - Raw FIGfont file contents.
 	 * @returns Parsed header metadata and a character map keyed by code point.
 	 */
 	public static _parse(data: string): ParsedFigFontData {
@@ -48,7 +48,7 @@ export class FigFontParser {
 	/**
 	 * Parse the FIGfont header line.
 	 *
-	 * @param headerLine First line of a `.flf` file.
+	 * @param headerLine - First line of a `.flf` file.
 	 * @returns Parsed header metadata.
 	 */
 	private static _parseHeader(headerLine: string): FigFontHeader {

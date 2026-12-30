@@ -71,7 +71,7 @@ export class TextmodeFigFont {
 	/**
 	 * Load a FIGfont from a URL or path.
 	 *
-	 * @param source URL or relative path to a `.flf` file.
+	 * @param source - URL or relative path to a `.flf` file.
 	 * @returns A parsed FIGfont instance.
 	 *
 	 * @internal
@@ -93,8 +93,8 @@ export class TextmodeFigFont {
 	/**
 	 * Parse a FIGfont from a raw `.flf` string.
 	 *
-	 * @param name Human-readable font name.
-	 * @param data Raw `.flf` contents.
+	 * @param name - Human-readable font name.
+	 * @param data - Raw `.flf` contents.
 	 * @returns A parsed FIGfont instance.
 	 *
 	 * @internal
@@ -115,7 +115,7 @@ export class TextmodeFigFont {
 	/**
 	 * Look up a FIGcharacter by Unicode code point or by the first character in a string.
 	 *
-	 * @param value Unicode code point or string to resolve.
+	 * @param value - Unicode code point or string to resolve.
 	 * @returns The matching FIGcharacter, if present.
 	 *
 	 * @example
