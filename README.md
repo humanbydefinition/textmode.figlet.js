@@ -42,27 +42,6 @@ Use it to load and render FIGlet fonts while you iterate on a sketch.
 Follow the [official installation guide](https://code.textmode.art/docs/installation) to install
 `textmode.figlet.js` alongside `textmode.js` with npm or browser-ready UMD bundles.
 
-### Classic script tags
-
-Load the core UMD bundle first and the add-on second. Use `FigletPlugin` directly in
-your plugins list. Adjust these paths to your local bundles.
-
-```html
-<script src="./textmode.umd.js"></script>
-<script src="./textmode.figlet.umd.js"></script>
-<script>
-  const t = textmode.create({ plugins: [FigletPlugin] });
-  t.draw(() => t.print('A', 0, 0));
-</script>
-```
-
-If the page already defines `FigletPlugin`, use `TextmodeFiglet.FigletPlugin`.
-The bundle also exposes the existing FIGfont helper globals when those names are free.
-You can access `TextmodeFigFont`, `FigFontParser`, `FigLayoutEngine`, `FigSmushRules`, and
-`FIGFONT_REQUIRED_CODEPOINTS` through `TextmodeFiglet` as well.
-
-For ES modules, use `import { FigletPlugin } from 'textmode.figlet.js'`.
-
 ## Next steps
 
 - **[Read the documentation](https://code.textmode.art/)** for core concepts and plugin workflows.
