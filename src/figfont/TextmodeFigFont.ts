@@ -150,6 +150,10 @@ export class TextmodeFigFont {
 	/**
 	 * Lay out a string into positioned FIGlet cells and logical lines.
 	 *
+	 * @param text - Text to lay out with this font. Line breaks start new logical lines.
+	 * @param options - Settings for glyph spacing, line wrapping and print direction.
+	 * @returns Positioned cells, logical lines, grid dimensions and the resolved print direction.
+	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/planText/sketch.js}
 	 *
@@ -180,6 +184,10 @@ export class TextmodeFigFont {
 	/**
 	 * Render a string into an in-memory FIGlet sub-character grid without drawing to the sketch.
 	 *
+	 * @param text - Text to lay out with this font. Line breaks start new logical lines.
+	 * @param options - Settings for glyph spacing, line wrapping and print direction.
+	 * @returns A grid of characters and its dimensions in columns and rows. Empty cells contain spaces.
+	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/renderText/sketch.js}
 	 *
@@ -202,6 +210,10 @@ export class TextmodeFigFont {
 
 	/**
 	 * Measure rendered FIGlet text in grid cells without drawing it.
+	 *
+	 * @param text - Text to lay out with this font. Line breaks start new logical lines.
+	 * @param options - Settings for glyph spacing, line wrapping and print direction.
+	 * @returns The number of columns and rows the rendered text occupies.
 	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/measureText/sketch.js}
