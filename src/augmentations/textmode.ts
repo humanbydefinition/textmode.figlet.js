@@ -6,24 +6,38 @@ import type {} from 'textmode.js/addon';
 
 /**
  * FIGlet methods added to the `textmode.js` `Textmodifier` API when
- * {@link FigletPlugin} is installed.
+ * {@link FigletPlugin} is installed. Call these methods on the sketch
+ * instance, for example `t.figText('HI', 0, 0)`.
  *
- * @category Textmodifier extensions
+ * @category Core workflow
+ *
+ * @categoryDescription Font loading & selection
+ * Load a file or parse its contents, then select the active font.
+ *
+ * @categoryDescription Text rendering
+ * Position text relative to the drawing coordinates and draw it.
+ *
+ * @categoryDescription Text measurement
+ * Measure the grid space text needs before drawing it.
+ *
+ * @showCategories
  */
 export interface TextmodifierFigletExtensions {
 	/**
-	 * Load a FIGlet font from a `.flf` file URL or path.
+	 * Load a FIGfont from a `.flf` file URL or path.
 	 *
 	 * @param source - The `.flf` file source.
 	 * @returns A parsed FIGlet font instance.
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/loadFigFont/sketch.js}
+	 *
+	 * @category Font loading & selection
 	 */
 	loadFigFont(source: string | URL): Promise<TextmodeFigFont>;
 
 	/**
-	 * Parse a FIGlet font from raw `.flf` contents.
+	 * Parse a FIGfont from raw `.flf` contents into a reusable font instance.
 	 *
 	 * @param name - Human-readable font name.
 	 * @param data - Raw `.flf` file contents.
@@ -31,16 +45,24 @@ export interface TextmodifierFigletExtensions {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/parseFigFont/sketch.js}
+	 *
+	 * @category Font loading & selection
 	 */
 	parseFigFont(name: string, data: string): TextmodeFigFont;
 
 	/**
 	 * Get the active FIGlet font used by `figText()`.
 	 *
-	 * @returns The currently active FIGlet font, if any.
+	 * Loading or parsing a font leaves the current selection unchanged.
+	 * Call `t.figFont(font)` to select the font for this sketch.
+	 * Disposing a font created by this sketch clears its selection if active.
+	 *
+	 * @returns The active FIGlet font, or `undefined` if no font is selected.
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/figFont/sketch.js}
+	 *
+	 * @category Font loading & selection
 	 */
 	figFont(): TextmodeFigFont | undefined;
 
@@ -48,11 +70,16 @@ export interface TextmodifierFigletExtensions {
 	 * Set the active FIGlet font used by `figText()`.
 	 *
 	 * @param font - The FIGlet font to use for subsequent text rendering.
+	 *
+	 * @category Font loading & selection
 	 */
 	figFont(font: TextmodeFigFont): void;
 
 	/**
-	 * Render a FIGlet string onto the current textmode grid using the active FIGlet font.
+	 * Draw a FIGlet string onto the current textmode grid using the active font.
+	 *
+	 * Layout, wrapping, direction, and per-cell colors come from
+	 * {@link FigTextOptions}; color callbacks receive a {@link FigTextCellContext}.
 	 *
 	 * @param text - The text to render.
 	 * @param col - Target column in grid space.
@@ -61,11 +88,13 @@ export interface TextmodifierFigletExtensions {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/figText/sketch.js}
+	 *
+	 * @category Text rendering
 	 */
 	figText(text: string, col: number, row: number, options?: FigTextOptions): void;
 
 	/**
-	 * Measure the rendered width of a FIGlet string in grid cells.
+	 * Measure the rendered width of a FIGlet string in grid cells before drawing it.
 	 *
 	 * @param text - The text to measure.
 	 * @param options - Optional layout overrides.
@@ -73,11 +102,13 @@ export interface TextmodifierFigletExtensions {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/figTextWidth/sketch.js}
+	 *
+	 * @category Text measurement
 	 */
 	figTextWidth(text: string, options?: FigTextOptions): number;
 
 	/**
-	 * Measure the rendered height of a FIGlet string in grid cells.
+	 * Measure the rendered height of a FIGlet string in grid cells before drawing it.
 	 *
 	 * @param text - The text to measure.
 	 * @param options - Optional layout overrides.
@@ -85,11 +116,13 @@ export interface TextmodifierFigletExtensions {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/figTextHeight/sketch.js}
+	 *
+	 * @category Text measurement
 	 */
 	figTextHeight(text: string, options?: FigTextOptions): number;
 
 	/**
-	 * Measure the rendered bounds of a FIGlet string in grid cells.
+	 * Measure the rendered bounds of a FIGlet string in grid cells before drawing it.
 	 *
 	 * @param text - The text to measure.
 	 * @param options - Optional layout overrides.
@@ -97,6 +130,8 @@ export interface TextmodifierFigletExtensions {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/figTextBounds/sketch.js}
+	 *
+	 * @category Text measurement
 	 */
 	figTextBounds(text: string, options?: FigTextOptions): { cols: number; rows: number };
 
@@ -107,13 +142,17 @@ export interface TextmodifierFigletExtensions {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/figTextAlign/sketch.js}
+	 *
+	 * @category Text rendering
 	 */
 	figTextAlign(): FigTextAlign;
 
 	/**
-	 * Set the horizontal FIGlet text alignment.
+	 * Set the horizontal FIGlet text alignment used by subsequent `figText()` calls.
 	 *
 	 * @param align - Alignment mode for subsequent `figText()` calls.
+	 *
+	 * @category Text rendering
 	 */
 	figTextAlign(align: FigTextAlign): void;
 
@@ -124,13 +163,17 @@ export interface TextmodifierFigletExtensions {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/Textmodifier/figTextBaseline/sketch.js}
+	 *
+	 * @category Text rendering
 	 */
 	figTextBaseline(): FigTextBaseline;
 
 	/**
-	 * Set the vertical FIGlet text baseline mode.
+	 * Set the vertical FIGlet text baseline mode used by subsequent `figText()` calls.
 	 *
 	 * @param baseline - Baseline mode for subsequent `figText()` calls.
+	 *
+	 * @category Text rendering
 	 */
 	figTextBaseline(baseline: FigTextBaseline): void;
 }

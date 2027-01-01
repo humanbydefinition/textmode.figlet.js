@@ -62,7 +62,10 @@ describe('FigletPlugin integration', () => {
 		}) as typeof fetch;
 
 		const loadedFont = await stub.loadFigFont('fonts/test.flf');
+		expect(stub.figFont()).toBeUndefined();
+		stub.figFont(loadedFont);
 		const parsedFont = stub.parseFigFont('parsed', fontData);
+		expect(stub.figFont()).toBe(loadedFont);
 
 		expect(global.fetch).toHaveBeenCalledWith('fonts/test.flf');
 		expect(loadedFont).toBeInstanceOf(TextmodeFigFont);

@@ -5,17 +5,17 @@ import { installTextmodifierFigletExtensions } from '../extensions';
 import { createFigletState, disposeFigletState } from '../state/figletState';
 
 /**
- * Plugin entrypoint for the FIGlet add-on.
+ * Install the FIGlet plugin on a textmode.js sketch.
  *
- * Installs FIGlet methods on the `Textmodifier` through
+ * The plugin adds the {@link TextmodifierFigletExtensions} methods to `t` through
  * {@link TextmodePluginContext.defineExtension}, so the plugin runtime owns conflict
  * detection and cleanup for the extension properties. Per-instance plugin state is
  * cleared by the returned cleanup function.
  *
- * @category Workflow
- *
  * @example
  * {@includeCode ../../examples/FigletPlugin/init/sketch.js}
+ *
+ * @category Core workflow
  */
 export const FigletPlugin: TextmodePlugin = {
 	name: packageJson.name,
