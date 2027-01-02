@@ -5,8 +5,8 @@ export class FigletError extends Error {
 	/**
 	 * Create a new `FigletError`.
 	 *
-	 * @param message The main error message.
-	 * @param context Optional structured context appended to the message.
+	 * @param message - The main error message.
+	 * @param context - Optional structured context appended to the message.
 	 */
 	constructor(message: string, context?: Record<string, unknown>) {
 		super(FigletError.formatMessage(message, context));

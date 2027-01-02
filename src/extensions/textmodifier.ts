@@ -1,17 +1,16 @@
 import type { TextmodePluginContext, Textmodifier } from 'textmode.js';
 
-import { TextmodeFigFont } from '../figfont/index.js';
-import { FigletError } from '../error/FigletError.js';
-import { assertFigletStateLive, trackFont, type FigletPluginState } from '../state/figletState.js';
-
-import type {
-	FigTextAlign,
-	FigTextBaseline,
-	FigTextCellContext,
-	FigTextColorResolver,
-	FigTextColorValue,
-	FigTextOptions,
-} from '../figfont/index.js';
+import {
+	TextmodeFigFont,
+	type FigTextAlign,
+	type FigTextBaseline,
+	type FigTextCellContext,
+	type FigTextColorResolver,
+	type FigTextColorValue,
+	type FigTextOptions,
+} from '../figfont';
+import { FigletError } from '../error/FigletError';
+import { assertFigletStateLive, trackFont, type FigletPluginState } from '../state/figletState';
 
 function resolveColor(
 	value: FigTextColorResolver | undefined,
@@ -93,11 +92,11 @@ function getVerticalOffset(rows: number, baseline: number, mode: FigTextBaseline
  * extension properties are defined as instance own-properties and are removed by the
  * host when the plugin is uninstalled.
  *
- * @param api The textmode.js plugin context.
+ * @param api - The textmode.js plugin context.
  */
 export function installTextmodifierFigletExtensions(api: TextmodePluginContext, state: FigletPluginState): void {
 	api.defineExtension('textmodifier', 'loadFigFont', {
-		value: async function (this: Textmodifier, source: string | URL) {
+		async value(this: Textmodifier, source: string | URL) {
 			assertFigletStateLive(state);
 			const figFont = await TextmodeFigFont._fromURL(source);
 			try {
@@ -110,7 +109,7 @@ export function installTextmodifierFigletExtensions(api: TextmodePluginContext, 
 	});
 
 	api.defineExtension('textmodifier', 'parseFigFont', {
-		value: function (this: Textmodifier, name: string, data: string) {
+		value(this: Textmodifier, name: string, data: string) {
 			const figFont = TextmodeFigFont._fromString(name, data);
 			try {
 				return trackFont(state, figFont);
@@ -122,7 +121,7 @@ export function installTextmodifierFigletExtensions(api: TextmodePluginContext, 
 	});
 
 	api.defineExtension('textmodifier', 'figFont', {
-		value: function (this: Textmodifier, font?: TextmodeFigFont) {
+		value(this: Textmodifier, font?: TextmodeFigFont) {
 			assertFigletStateLive(state);
 			if (font === undefined) {
 				return state.activeFont;
@@ -133,7 +132,7 @@ export function installTextmodifierFigletExtensions(api: TextmodePluginContext, 
 	});
 
 	api.defineExtension('textmodifier', 'figText', {
-		value: function (this: Textmodifier, text: string, col: number, row: number, options: FigTextOptions = {}) {
+		value(this: Textmodifier, text: string, col: number, row: number, options: FigTextOptions = {}) {
 			const figFont = getActiveFigFont(state);
 			const plan = figFont.planText(text, options);
 			const startCol = col + getHorizontalOffset(plan.cols, state.align);
@@ -169,25 +168,25 @@ export function installTextmodifierFigletExtensions(api: TextmodePluginContext, 
 	});
 
 	api.defineExtension('textmodifier', 'figTextWidth', {
-		value: function (this: Textmodifier, text: string, options: FigTextOptions = {}) {
+		value(this: Textmodifier, text: string, options: FigTextOptions = {}) {
 			return getActiveFigFont(state).measureText(text, options).cols;
 		},
 	});
 
 	api.defineExtension('textmodifier', 'figTextHeight', {
-		value: function (this: Textmodifier, text: string, options: FigTextOptions = {}) {
+		value(this: Textmodifier, text: string, options: FigTextOptions = {}) {
 			return getActiveFigFont(state).measureText(text, options).rows;
 		},
 	});
 
 	api.defineExtension('textmodifier', 'figTextBounds', {
-		value: function (this: Textmodifier, text: string, options: FigTextOptions = {}) {
+		value(this: Textmodifier, text: string, options: FigTextOptions = {}) {
 			return getActiveFigFont(state).measureText(text, options);
 		},
 	});
 
 	api.defineExtension('textmodifier', 'figTextAlign', {
-		value: function (this: Textmodifier, align?: FigTextAlign) {
+		value(this: Textmodifier, align?: FigTextAlign) {
 			assertFigletStateLive(state);
 			if (align === undefined) {
 				return state.align;
@@ -198,7 +197,7 @@ export function installTextmodifierFigletExtensions(api: TextmodePluginContext, 
 	});
 
 	api.defineExtension('textmodifier', 'figTextBaseline', {
-		value: function (this: Textmodifier, baseline?: FigTextBaseline) {
+		value(this: Textmodifier, baseline?: FigTextBaseline) {
 			assertFigletStateLive(state);
 			if (baseline === undefined) {
 				return state.baseline;

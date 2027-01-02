@@ -19,6 +19,6 @@ export default defineTextmodeProject({
 		},
 	],
 	alias: {
-		'textmode.figlet.js': path.resolve(__dirname, 'src/index.ts'),
+		'textmode.figlet.js': path.resolve(import.meta.dirname, 'src/index.ts'),
 	},
 });

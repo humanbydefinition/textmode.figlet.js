@@ -109,43 +109,44 @@ export interface ResolvedFigInputCharacter {
 /**
  * Supported horizontal layout modes for FIGlet rendering.
  *
- * @category Layout and rendering
+ * @category Layout & rendering
  */
 export type FigHorizontalLayout = 'full' | 'fitted' | 'smushed';
 
 /**
  * Supported vertical layout modes for multi-line FIGlet rendering.
  *
- * @category Layout and rendering
+ * @category Layout & rendering
  */
 export type FigVerticalLayout = 'full' | 'fitted' | 'smushed';
 
 /**
  * Supported wrap modes for FIGlet text layout.
  *
- * @category Layout and rendering
+ * @category Layout & rendering
  */
 export type FigWrapMode = 'none' | 'word' | 'char';
 
 /**
  * Supported print directions for FIGlet text layout.
  *
- * @category Layout and rendering
+ * @category Layout & rendering
  */
 export type FigPrintDirection = 'font' | 'ltr' | 'rtl';
 
 /**
  * Accepted color input for per-cell FIGlet styling.
  *
- * @category Styling
+ * @category Cell styling
  */
 export type FigTextColorValue =
 	number | string | color.TextmodeColor | [number, number, number] | [number, number, number, number];
 
 /**
- * Public cell metadata exposed to FIGlet styling callbacks.
+ * Cell metadata passed to a {@link FigTextColorResolver} callback for one
+ * rendered FIGlet cell.
  *
- * @category Styling
+ * @category Cell styling
  */
 export interface FigTextCellContext {
 	/**
@@ -187,16 +188,17 @@ export interface FigTextCellContext {
 }
 
 /**
- * Resolver for per-cell FIGlet colors.
+ * Resolve a per-cell FIGlet color from a value or a callback that receives a
+ * {@link FigTextCellContext}.
  *
- * @category Styling
+ * @category Cell styling
  */
 export type FigTextColorResolver = FigTextColorValue | ((cell: FigTextCellContext) => FigTextColorValue | undefined);
 
 /**
- * Layout options for rendering FIGlet text.
+ * Layout, wrapping, direction and color options for FIGlet text.
  *
- * @category Layout and rendering
+ * @category Layout & rendering
  */
 export interface FigTextOptions {
 	/**
@@ -280,13 +282,13 @@ export interface FigTextResult {
 /**
  * Horizontal alignment options for `figText()` placement.
  *
- * @category Layout and rendering
+ * @category Layout & rendering
  */
 export type FigTextAlign = 'left' | 'center' | 'right';
 
 /**
  * Vertical alignment options for `figText()` placement.
  *
- * @category Layout and rendering
+ * @category Layout & rendering
  */
 export type FigTextBaseline = 'top' | 'center' | 'bottom' | 'baseline';

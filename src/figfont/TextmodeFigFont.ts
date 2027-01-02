@@ -1,7 +1,7 @@
-import { FigletError } from '../error/FigletError.js';
+import { FigletError } from '../error/FigletError';
 
-import { FigFontParser } from './FigFontParser.js';
-import { FigLayoutEngine } from './FigLayoutEngine.js';
+import { FigFontParser } from './FigFontParser';
+import { FigLayoutEngine } from './FigLayoutEngine';
 
 import type {
 	FigCharacter,
@@ -13,7 +13,7 @@ import type {
 	FigTextResult,
 	FigVerticalLayout,
 	ResolvedFigInputCharacter,
-} from './types.js';
+} from './types';
 
 interface FigInputCharacter {
 	character: string;
@@ -21,9 +21,27 @@ interface FigInputCharacter {
 }
 
 /**
- * Parsed FIGfont resource used by `figText()` rendering.
+ * Parsed FIGfont resource that can lay out and render FIGlet text.
+ *
+ * Interpret a FIGfont file with this class to inspect its header and glyphs,
+ * plan or measure text, or render it to a sub-character grid without drawing to
+ * the sketch canvas. Use the `Textmodifier` extension methods to draw the text.
  *
  * @category FIGfont resources
+ *
+ * @categoryDescription Font data
+ * Read font metrics and look up the glyph for a character.
+ *
+ * @categoryDescription Layout defaults
+ * Inspect the direction and layout rules supplied by the font.
+ *
+ * @categoryDescription Rendering & measurement
+ * Plan the layout, measure the result or render the text.
+ *
+ * @categoryDescription Resource cleanup
+ * Release the font when you finish using it.
+ *
+ * @showCategories
  */
 export class TextmodeFigFont {
 	private readonly _name: string;
@@ -58,6 +76,8 @@ export class TextmodeFigFont {
 	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/dispose/sketch.js}
+	 *
+	 * @category Resource cleanup
 	 */
 	public dispose(): void {
 		if (this._disposed) return;
@@ -71,7 +91,7 @@ export class TextmodeFigFont {
 	/**
 	 * Load a FIGfont from a URL or path.
 	 *
-	 * @param source URL or relative path to a `.flf` file.
+	 * @param source - URL or relative path to a `.flf` file.
 	 * @returns A parsed FIGfont instance.
 	 *
 	 * @internal
@@ -93,8 +113,8 @@ export class TextmodeFigFont {
 	/**
 	 * Parse a FIGfont from a raw `.flf` string.
 	 *
-	 * @param name Human-readable font name.
-	 * @param data Raw `.flf` contents.
+	 * @param name - Human-readable font name.
+	 * @param data - Raw `.flf` contents.
 	 * @returns A parsed FIGfont instance.
 	 *
 	 * @internal
@@ -115,21 +135,29 @@ export class TextmodeFigFont {
 	/**
 	 * Look up a FIGcharacter by Unicode code point or by the first character in a string.
 	 *
-	 * @param value Unicode code point or string to resolve.
+	 * @param value - Unicode code point or string to resolve.
 	 * @returns The matching FIGcharacter, if present.
 	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/getCharacter/sketch.js}
+	 *
+	 * @category Font data
 	 */
 	public getCharacter(value: number | string): FigCharacter | undefined {
 		return cloneCharacter(this._getChar(value));
 	}
 
 	/**
-	 * Plan a string into positioned FIGlet cells and logical lines.
+	 * Lay out a string into positioned FIGlet cells and logical lines.
+	 *
+	 * @param text - Text to lay out with this font. Line breaks start new logical lines.
+	 * @param options - Settings for glyph spacing, line wrapping and print direction.
+	 * @returns Positioned cells, logical lines, grid dimensions and the resolved print direction.
 	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/planText/sketch.js}
+	 *
+	 * @category Rendering & measurement
 	 */
 	public planText(text: string, options: FigTextOptions = {}): FigRenderPlan {
 		const horizontalLayout = options.horizontalLayout ?? this.defaultLayout;
@@ -154,10 +182,16 @@ export class TextmodeFigFont {
 	}
 
 	/**
-	 * Render a string into a FIGlet sub-character grid.
+	 * Render a string into an in-memory FIGlet sub-character grid without drawing to the sketch.
+	 *
+	 * @param text - Text to lay out with this font. Line breaks start new logical lines.
+	 * @param options - Settings for glyph spacing, line wrapping and print direction.
+	 * @returns A grid of characters and its dimensions in columns and rows. Empty cells contain spaces.
 	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/renderText/sketch.js}
+	 *
+	 * @category Rendering & measurement
 	 */
 	public renderText(text: string, options: FigTextOptions = {}): FigTextResult {
 		const plan = this.planText(text, options);
@@ -175,132 +209,20 @@ export class TextmodeFigFont {
 	}
 
 	/**
-	 * Measure rendered FIGlet text without drawing it.
+	 * Measure rendered FIGlet text in grid cells without drawing it.
+	 *
+	 * @param text - Text to lay out with this font. Line breaks start new logical lines.
+	 * @param options - Settings for glyph spacing, line wrapping and print direction.
+	 * @returns The number of columns and rows the rendered text occupies.
 	 *
 	 * @example
 	 * {@includeCode ../../examples/TextmodeFigFont/measureText/sketch.js}
+	 *
+	 * @category Rendering & measurement
 	 */
 	public measureText(text: string, options: FigTextOptions = {}): { cols: number; rows: number } {
 		const plan = this.planText(text, options);
 		return { cols: plan.cols, rows: plan.rows };
-	}
-
-	/**
-	 * The display name associated with this FIGfont.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/name/sketch.js}
-	 */
-	get name(): string {
-		return this._name;
-	}
-
-	/**
-	 * The parsed FIGfont header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/header/sketch.js}
-	 */
-	get header(): FigFontHeader {
-		return {
-			...this._header,
-		};
-	}
-
-	/**
-	 * Parsed FIGcharacters keyed by Unicode code point.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/characters/sketch.js}
-	 */
-	get characters(): Map<number, FigCharacter> {
-		return new Map(
-			Array.from(this._characters, ([codePoint, character]) => [codePoint, cloneCharacter(character)!])
-		);
-	}
-
-	/**
-	 * Hardblank character declared by the font.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/hardblank/sketch.js}
-	 */
-	get hardblank(): string {
-		return this._header.hardblank;
-	}
-
-	/**
-	 * Number of rows in each FIGcharacter.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/height/sketch.js}
-	 */
-	get height(): number {
-		return this._header.height;
-	}
-
-	/**
-	 * Baseline row declared by the font.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/baseline/sketch.js}
-	 */
-	get baseline(): number {
-		return this._header.baseline;
-	}
-
-	/**
-	 * Default horizontal layout implied by the header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/defaultLayout/sketch.js}
-	 */
-	get defaultLayout(): FigHorizontalLayout {
-		if ((this._header.fullLayout & 128) !== 0) {
-			return 'smushed';
-		}
-
-		if ((this._header.fullLayout & 64) !== 0) {
-			return 'fitted';
-		}
-
-		if (this._header.oldLayout === -1) {
-			return 'full';
-		}
-
-		if (this._header.oldLayout === 0) {
-			return 'fitted';
-		}
-
-		return this._header.oldLayout > 0 ? 'smushed' : 'full';
-	}
-
-	/**
-	 * Default print direction implied by the FIGfont header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/defaultPrintDirection/sketch.js}
-	 */
-	get defaultPrintDirection(): 'ltr' | 'rtl' {
-		return this._header.printDirection === 1 ? 'rtl' : 'ltr';
-	}
-
-	/**
-	 * Default vertical layout implied by the FIGfont header metadata.
-	 *
-	 * @example
-	 * {@includeCode ../../examples/TextmodeFigFont/defaultVerticalLayout/sketch.js}
-	 */
-	get defaultVerticalLayout(): FigVerticalLayout {
-		if ((this._header.fullLayout & 16384) !== 0) {
-			return 'smushed';
-		}
-
-		if ((this._header.fullLayout & 8192) !== 0) {
-			return 'fitted';
-		}
-
-		return 'full';
 	}
 
 	private static _resolveName(source: string | URL): string {
@@ -311,8 +233,8 @@ export class TextmodeFigFont {
 		return segment.toLowerCase().endsWith('.flf') ? segment.slice(0, -4) || 'figfont' : segment;
 	}
 
-	private _splitInputLines(text: string): Array<Array<{ character: string; inputIndex: number }>> {
-		const lines: Array<Array<{ character: string; inputIndex: number }>> = [[]];
+	private _splitInputLines(text: string): { character: string; inputIndex: number }[][] {
+		const lines: { character: string; inputIndex: number }[][] = [[]];
 
 		for (const [inputIndex, character] of Array.from(text).entries()) {
 			if (character === '\n') {
@@ -447,8 +369,8 @@ export class TextmodeFigFont {
 
 	private _tokenizeByWhitespace(
 		line: FigInputCharacter[]
-	): Array<{ isWhitespace: boolean; characters: FigInputCharacter[] }> {
-		const tokens: Array<{ isWhitespace: boolean; characters: FigInputCharacter[] }> = [];
+	): { isWhitespace: boolean; characters: FigInputCharacter[] }[] {
+		const tokens: { isWhitespace: boolean; characters: FigInputCharacter[] }[] = [];
 
 		for (const character of line) {
 			const isWhitespace = /\s/u.test(character.character);
@@ -474,6 +396,142 @@ export class TextmodeFigFont {
 		}
 
 		return this.defaultPrintDirection;
+	}
+
+	/**
+	 * The display name associated with this FIGfont.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/name/sketch.js}
+	 *
+	 * @category Font data
+	 */
+	public get name(): string {
+		return this._name;
+	}
+
+	/**
+	 * The parsed FIGfont header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/header/sketch.js}
+	 *
+	 * @category Font data
+	 */
+	public get header(): FigFontHeader {
+		return {
+			...this._header,
+		};
+	}
+
+	/**
+	 * Parsed FIGcharacters keyed by Unicode code point.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/characters/sketch.js}
+	 *
+	 * @category Font data
+	 */
+	public get characters(): Map<number, FigCharacter> {
+		return new Map(
+			Array.from(this._characters, ([codePoint, character]) => [codePoint, cloneCharacter(character)!])
+		);
+	}
+
+	/**
+	 * Hardblank character declared by the font.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/hardblank/sketch.js}
+	 *
+	 * @category Font data
+	 */
+	public get hardblank(): string {
+		return this._header.hardblank;
+	}
+
+	/**
+	 * Number of rows in each FIGcharacter.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/height/sketch.js}
+	 *
+	 * @category Font data
+	 */
+	public get height(): number {
+		return this._header.height;
+	}
+
+	/**
+	 * Baseline row declared by the font.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/baseline/sketch.js}
+	 *
+	 * @category Font data
+	 */
+	public get baseline(): number {
+		return this._header.baseline;
+	}
+
+	/**
+	 * Default horizontal layout implied by the header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/defaultLayout/sketch.js}
+	 *
+	 * @category Layout defaults
+	 */
+	public get defaultLayout(): FigHorizontalLayout {
+		if ((this._header.fullLayout & 128) !== 0) {
+			return 'smushed';
+		}
+
+		if ((this._header.fullLayout & 64) !== 0) {
+			return 'fitted';
+		}
+
+		if (this._header.oldLayout === -1) {
+			return 'full';
+		}
+
+		if (this._header.oldLayout === 0) {
+			return 'fitted';
+		}
+
+		return this._header.oldLayout > 0 ? 'smushed' : 'full';
+	}
+
+	/**
+	 * Default print direction implied by the FIGfont header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/defaultPrintDirection/sketch.js}
+	 *
+	 * @category Layout defaults
+	 */
+	public get defaultPrintDirection(): 'ltr' | 'rtl' {
+		return this._header.printDirection === 1 ? 'rtl' : 'ltr';
+	}
+
+	/**
+	 * Default vertical layout implied by the FIGfont header metadata.
+	 *
+	 * @example
+	 * {@includeCode ../../examples/TextmodeFigFont/defaultVerticalLayout/sketch.js}
+	 *
+	 * @category Layout defaults
+	 */
+	public get defaultVerticalLayout(): FigVerticalLayout {
+		if ((this._header.fullLayout & 16384) !== 0) {
+			return 'smushed';
+		}
+
+		if ((this._header.fullLayout & 8192) !== 0) {
+			return 'fitted';
+		}
+
+		return 'full';
 	}
 }
 

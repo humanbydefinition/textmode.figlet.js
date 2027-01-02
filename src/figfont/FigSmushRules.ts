@@ -1,4 +1,4 @@
-import type { FigFontHeader } from './types.js';
+import type { FigFontHeader } from './types';
 
 /**
  * Horizontal FIGlet smushing rules.

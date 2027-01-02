@@ -4,9 +4,9 @@
  * Add FIGlet display typography to a textmode.js sketch.
  *
  * Install {@link FigletPlugin} to add FIGfont loading, selection, drawing, and
- * measurement helpers to the sketch's `Textmodifier`. Use
- * {@link TextmodeFigFont} when you need to inspect a parsed font, plan its
- * layout, or render it without drawing to the canvas.
+ * measurement helpers to the sketch's `Textmodifier`; call those helpers on
+ * `t`. Use {@link TextmodeFigFont} when you need to inspect a parsed font, lay
+ * out text, or render it without drawing to the canvas.
  *
  * ## Sketch workflow
  *
@@ -21,59 +21,25 @@
  * colors. Use {@link TextmodeFigFont} for reusable FIGfont resources and
  * lower-level planning.
  *
+ * @categoryDescription Core workflow
+ * Install Figlet and use the sketch methods to load, measure and draw text.
+ *
  * @categoryDescription FIGfont resources
- * Parsed FIGfont resources and metadata for inspecting characters and
- * font-defined defaults.
+ * Inspect a parsed font, its header and individual glyphs.
  *
- * @categoryDescription Layout and rendering
- * Options and value types that control FIGlet composition, wrapping,
- * direction, and placement.
+ * @categoryDescription Layout & rendering
+ * Set alignment, direction, wrapping and character layout.
  *
- * @categoryDescription Styling
- * Per-cell color values and callback context for styling rendered FIGlet text.
- *
- * @categoryDescription Textmodifier extensions
- * Methods that {@link FigletPlugin} adds to a textmode.js sketch.
- *
- * @categoryDescription Workflow
- * The plugin entrypoint that enables the FIGlet sketch workflow.
+ * @categoryDescription Cell styling
+ * Choose colors for each cell using a value or a callback.
  *
  * @showCategories
  */
 
-import './augmentations/index.js';
+import './augmentations';
 
-import type { TextmodePlugin } from 'textmode.js';
+export { FigletPlugin } from './plugin';
+export type { TextmodifierFigletExtensions } from './augmentations';
+export * from './figfont';
 
-import {
-	FIGFONT_REQUIRED_CODEPOINTS,
-	FigFontParser,
-	FigLayoutEngine,
-	FigSmushRules,
-	TextmodeFigFont,
-} from './figfont/index.js';
-import { FigletPlugin } from './plugin/index.js';
-
-export { FigletPlugin } from './plugin/index.js';
-export type { TextmodifierFigletExtensions } from './augmentations/index.js';
-export * from './figfont/index.js';
-
-declare global {
-	interface Window {
-		FigletPlugin?: TextmodePlugin;
-		TextmodeFigFont?: typeof TextmodeFigFont;
-		FigFontParser?: typeof FigFontParser;
-		FigLayoutEngine?: typeof FigLayoutEngine;
-		FigSmushRules?: typeof FigSmushRules;
-		FIGFONT_REQUIRED_CODEPOINTS?: typeof FIGFONT_REQUIRED_CODEPOINTS;
-	}
-}
-
-if (typeof window !== 'undefined') {
-	window.FigletPlugin = FigletPlugin;
-	window.TextmodeFigFont = TextmodeFigFont;
-	window.FigFontParser = FigFontParser;
-	window.FigLayoutEngine = FigLayoutEngine;
-	window.FigSmushRules = FigSmushRules;
-	window.FIGFONT_REQUIRED_CODEPOINTS = FIGFONT_REQUIRED_CODEPOINTS;
-}
+// The classic UMD build exposes legacy aliases. Module imports use named exports.

@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { TextmodePluginContext } from 'textmode.js';
 
-import { RenderState } from '../../helpers/RenderState.js';
-import { createTextmodifierHarness, type TextmodifierHarness } from '../../helpers/textmodifierHarness.js';
-import { readFigFontFixture } from '../../fixtures/builders/figFontBuilder.js';
+import { RenderState } from '../../helpers/RenderState';
+import { createTextmodifierHarness, type TextmodifierHarness } from '../../helpers/textmodifierHarness';
+import { readFigFontFixture } from '../../fixtures/builders/figFontBuilder';
 
-import { FigletPlugin, TextmodeFigFont } from '../../../src/index.js';
+import { FigletPlugin, TextmodeFigFont } from '../../../src/index';
 
 const fontData = readFigFontFixture('layout-edge-cases.flf');
 
@@ -62,7 +62,10 @@ describe('FigletPlugin integration', () => {
 		}) as typeof fetch;
 
 		const loadedFont = await stub.loadFigFont('fonts/test.flf');
+		expect(stub.figFont()).toBeUndefined();
+		stub.figFont(loadedFont);
 		const parsedFont = stub.parseFigFont('parsed', fontData);
+		expect(stub.figFont()).toBe(loadedFont);
 
 		expect(global.fetch).toHaveBeenCalledWith('fonts/test.flf');
 		expect(loadedFont).toBeInstanceOf(TextmodeFigFont);

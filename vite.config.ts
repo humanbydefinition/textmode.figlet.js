@@ -1,63 +1,39 @@
-import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
-import manifest from './package.json' with { type: 'json' };
+import { defineTextmodeLibrary } from '@textmode/build';
 
-const entry = fileURLToPath(new URL('./src/index.ts', import.meta.url));
+const globalName = 'TextmodeFiglet';
+const legacyGlobals = [
+	'FigletPlugin',
+	'TextmodeFigFont',
+	'FigFontParser',
+	'FigLayoutEngine',
+	'FigSmushRules',
+	'FIGFONT_REQUIRED_CODEPOINTS',
+];
 
-export default defineConfig({
-	resolve: {
-		alias: {
-			[manifest.name]: entry,
-		},
-	},
-	server: {
-		open: '/examples/index.html',
-	},
-	define: {
-		__TEXTMODE_VERSION__: JSON.stringify(manifest.version),
-		IS_MINIFIED: 'true',
-	},
-	build: {
-		emptyOutDir: true,
-		lib: {
-			entry,
-		},
-		minify: 'terser',
-		terserOptions: {
-			ecma: 2020,
-			compress: {
-				drop_debugger: true,
-				passes: 2,
-			},
-			mangle: {
-				properties: {
-					regex: /^_/,
-					keep_quoted: true,
-				},
-			},
-			format: {
-				comments: false,
+export default defineTextmodeLibrary({
+	globalName,
+	plugins: [
+		{
+			name: 'textmode-figlet-umd-globals',
+			outputOptions(output) {
+				if (output.format !== 'umd') return;
+
+				// Match the UMD wrapper's browser branch before installing legacy aliases.
+				return {
+					...output,
+					footer: `
+		(function () {
+			if (typeof window === 'undefined' ||
+				(typeof exports === 'object' && typeof module !== 'undefined') ||
+				(typeof define === 'function' && define.amd)) return;
+
+			for (const name of ${JSON.stringify(legacyGlobals)}) {
+				if (!(name in window)) window[name] = window.${globalName}[name];
+			}
+		})();
+					`,
+				};
 			},
 		},
-		rolldownOptions: {
-			external: ['textmode.js'],
-			treeshake: {
-				moduleSideEffects: true,
-			},
-			output: [
-				{
-					format: 'es',
-					entryFileNames: 'textmode.figlet.esm.js',
-				},
-				{
-					format: 'umd',
-					name: 'TextmodeFiglet',
-					entryFileNames: 'textmode.figlet.umd.js',
-					globals: {
-						'textmode.js': 'textmode',
-					},
-				},
-			],
-		},
-	},
+	],
 });
